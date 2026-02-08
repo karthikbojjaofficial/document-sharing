@@ -48,10 +48,10 @@ Create a `.env` file in the `backend` directory with the following variables:
 
 ```env
 # MongoDB Connection
-MONGODB_URI=mongodb+srv://Cluster87687:aG9NS3lrU21R@cluster87687.sidu9rg.mongodb.net/your-database-name
+MONGODB_URI=your-mongodb-connection-string
 
-# JWT Secret (use a strong random string)
-JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
+# JWT Secret
+JWT_SECRET=your-jwt-secret-key
 
 # Server Configuration
 PORT=5001
@@ -60,8 +60,6 @@ NODE_ENV=development
 # Client URL (for CORS)
 CLIENT_URL=http://localhost:5173
 ```
-
-**Note**: Replace the MongoDB URI with your own connection string. You can find your credentials in `database_details.md` (if provided) or create a new MongoDB Atlas cluster.
 
 ### 3. Frontend Setup
 
@@ -157,7 +155,6 @@ project-2/
 │   ├── package.json
 │   └── .env                         # Environment variables
 │
-├── database_details.md              # MongoDB connection details (keep secure!)
 ├── PLAN.md                          # Project implementation plan
 └── README.md                        # This file
 ```
@@ -202,14 +199,6 @@ The application uses JWT (JSON Web Tokens) for authentication:
 - Documents shared with you will appear on your dashboard
 - Your role (Owner/Editor/Viewer) is displayed on each document
 - Viewers will see the document in read-only mode
-
-## 🛡️ Security Features
-
-- **Password Hashing**: Passwords are hashed using bcrypt before storage
-- **JWT Authentication**: Secure token-based authentication
-- **CORS Configuration**: Cross-origin requests are properly configured
-- **Input Validation**: User inputs are validated on both frontend and backend
-- **Role-Based Permissions**: Access control based on user roles
 
 ## 🔧 Technology Stack
 
@@ -258,10 +247,7 @@ The application uses JWT (JSON Web Tokens) for authentication:
 ### Database Issues
 
 **Problem**: MongoDB connection error
-- **Solution**: 
-  - Verify your MongoDB URI in `backend/.env`
-  - Ensure your MongoDB Atlas IP whitelist includes your current IP (or `0.0.0.0/0` for development)
-  - Check that your database credentials are correct
+- **Solution**: Verify your MongoDB URI in `backend/.env` is correctly configured
 
 ### Authentication Issues
 
@@ -292,8 +278,4 @@ This project is open source and available for educational purposes.
 ## 👤 Author
 
 Built as a collaborative document editor project demonstrating real-time synchronization, WebSocket communication, and CRDT technology.
-
----
-
-**Note**: Remember to keep your `.env` files secure and never commit them to version control. The `database_details.md` file contains sensitive credentials and should be kept private.
 
